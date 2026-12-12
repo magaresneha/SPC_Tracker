@@ -1,0 +1,331 @@
+id,timestamp,machine_code,part_number,vmc_setup,operation,batch_number,sample_number,value,unit,operator,remarks
+1,2026-10-14T19:35:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,1,21.4974,mm,Mock Inspector,MOCK DATA — replace with real readings
+2,2026-10-14T19:52:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,2,21.4969,mm,Mock Inspector,MOCK DATA — replace with real readings
+3,2026-10-14T20:09:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,3,21.498,mm,Mock Inspector,MOCK DATA — replace with real readings
+4,2026-10-14T20:26:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,4,21.5126,mm,Mock Inspector,MOCK DATA — replace with real readings
+5,2026-10-14T20:43:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,5,21.4977,mm,Mock Inspector,MOCK DATA — replace with real readings
+6,2026-10-14T21:00:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,6,21.473,mm,Mock Inspector,MOCK DATA — replace with real readings
+7,2026-10-14T21:17:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,7,21.506,mm,Mock Inspector,MOCK DATA — replace with real readings
+8,2026-10-14T21:34:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,8,21.4952,mm,Mock Inspector,MOCK DATA — replace with real readings
+9,2026-10-14T21:51:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,9,21.4961,mm,Mock Inspector,MOCK DATA — replace with real readings
+10,2026-10-14T22:08:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,10,21.5021,mm,Mock Inspector,MOCK DATA — replace with real readings
+11,2026-10-14T22:25:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,11,21.5042,mm,Mock Inspector,MOCK DATA — replace with real readings
+12,2026-10-14T22:42:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,12,21.5209,mm,Mock Inspector,MOCK DATA — replace with real readings
+13,2026-10-14T22:59:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,13,21.5118,mm,Mock Inspector,MOCK DATA — replace with real readings
+14,2026-10-14T23:16:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,14,21.502,mm,Mock Inspector,MOCK DATA — replace with real readings
+15,2026-10-14T23:33:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,15,21.4867,mm,Mock Inspector,MOCK DATA — replace with real readings
+16,2026-10-14T23:50:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,16,21.4817,mm,Mock Inspector,MOCK DATA — replace with real readings
+17,2026-10-15T00:07:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,17,21.5044,mm,Mock Inspector,MOCK DATA — replace with real readings
+18,2026-10-15T00:24:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,18,21.5236,mm,Mock Inspector,MOCK DATA — replace with real readings
+19,2026-10-15T00:41:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,19,21.5007,mm,Mock Inspector,MOCK DATA — replace with real readings
+20,2026-10-15T00:58:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,20,21.4981,mm,Mock Inspector,MOCK DATA — replace with real readings
+21,2026-10-15T01:15:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,21,21.5096,mm,Mock Inspector,MOCK DATA — replace with real readings
+22,2026-10-15T01:32:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,22,21.4738,mm,Mock Inspector,MOCK DATA — replace with real readings
+23,2026-10-15T01:49:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,23,21.4944,mm,Mock Inspector,MOCK DATA — replace with real readings
+24,2026-10-15T02:06:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,24,21.5088,mm,Mock Inspector,MOCK DATA — replace with real readings
+25,2026-10-15T02:23:46,VMC-01,4111,VMC Setup 1,Face Milling Dim1 (21.5mm),MOCK-BATCH-001,25,21.5157,mm,Mock Inspector,MOCK DATA — replace with real readings
+26,2026-10-15T02:40:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,1,15.4966,mm,Mock Inspector,MOCK DATA — replace with real readings
+27,2026-10-15T02:57:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,2,15.5053,mm,Mock Inspector,MOCK DATA — replace with real readings
+28,2026-10-15T03:14:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,3,15.5035,mm,Mock Inspector,MOCK DATA — replace with real readings
+29,2026-10-15T03:31:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,4,15.511,mm,Mock Inspector,MOCK DATA — replace with real readings
+30,2026-10-15T03:48:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,5,15.4844,mm,Mock Inspector,MOCK DATA — replace with real readings
+31,2026-10-15T04:05:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,6,15.508,mm,Mock Inspector,MOCK DATA — replace with real readings
+32,2026-10-15T04:22:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,7,15.4788,mm,Mock Inspector,MOCK DATA — replace with real readings
+33,2026-10-15T04:39:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,8,15.4633,mm,Mock Inspector,MOCK DATA — replace with real readings
+34,2026-10-15T04:56:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,9,15.4915,mm,Mock Inspector,MOCK DATA — replace with real readings
+35,2026-10-15T05:13:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,10,15.4872,mm,Mock Inspector,MOCK DATA — replace with real readings
+36,2026-10-15T05:30:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,11,15.5123,mm,Mock Inspector,MOCK DATA — replace with real readings
+37,2026-10-15T05:47:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,12,15.5093,mm,Mock Inspector,MOCK DATA — replace with real readings
+38,2026-10-15T06:04:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,13,15.4829,mm,Mock Inspector,MOCK DATA — replace with real readings
+39,2026-10-15T06:21:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,14,15.5119,mm,Mock Inspector,MOCK DATA — replace with real readings
+40,2026-10-15T06:38:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,15,15.486,mm,Mock Inspector,MOCK DATA — replace with real readings
+41,2026-10-15T06:55:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,16,15.4988,mm,Mock Inspector,MOCK DATA — replace with real readings
+42,2026-10-15T07:12:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,17,15.4959,mm,Mock Inspector,MOCK DATA — replace with real readings
+43,2026-10-15T07:29:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,18,15.5016,mm,Mock Inspector,MOCK DATA — replace with real readings
+44,2026-10-15T07:46:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,19,15.5115,mm,Mock Inspector,MOCK DATA — replace with real readings
+45,2026-10-15T08:03:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,20,15.5089,mm,Mock Inspector,MOCK DATA — replace with real readings
+46,2026-10-15T08:20:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,21,15.5049,mm,Mock Inspector,MOCK DATA — replace with real readings
+47,2026-10-15T08:37:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,22,15.5091,mm,Mock Inspector,MOCK DATA — replace with real readings
+48,2026-10-15T08:54:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,23,15.5067,mm,Mock Inspector,MOCK DATA — replace with real readings
+49,2026-10-15T09:11:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,24,15.4912,mm,Mock Inspector,MOCK DATA — replace with real readings
+50,2026-10-15T09:28:46,VMC-01,4111,VMC Setup 1,Face Milling Dim2 (15.5mm),MOCK-BATCH-001,25,15.49,mm,Mock Inspector,MOCK DATA — replace with real readings
+51,2026-10-15T09:45:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,1,7.9962,mm,Mock Inspector,MOCK DATA — replace with real readings
+52,2026-10-15T10:02:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,2,8.004,mm,Mock Inspector,MOCK DATA — replace with real readings
+53,2026-10-15T10:19:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,3,7.998,mm,Mock Inspector,MOCK DATA — replace with real readings
+54,2026-10-15T10:36:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,4,8.0187,mm,Mock Inspector,MOCK DATA — replace with real readings
+55,2026-10-15T10:53:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,5,7.9934,mm,Mock Inspector,MOCK DATA — replace with real readings
+56,2026-10-15T11:10:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,6,7.9912,mm,Mock Inspector,MOCK DATA — replace with real readings
+57,2026-10-15T11:27:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,7,8.0061,mm,Mock Inspector,MOCK DATA — replace with real readings
+58,2026-10-15T11:44:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,8,8.0114,mm,Mock Inspector,MOCK DATA — replace with real readings
+59,2026-10-15T12:01:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,9,8.004,mm,Mock Inspector,MOCK DATA — replace with real readings
+60,2026-10-15T12:18:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,10,8.0067,mm,Mock Inspector,MOCK DATA — replace with real readings
+61,2026-10-15T12:35:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,11,8.0114,mm,Mock Inspector,MOCK DATA — replace with real readings
+62,2026-10-15T12:52:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,12,7.9992,mm,Mock Inspector,MOCK DATA — replace with real readings
+63,2026-10-15T13:09:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,13,7.9886,mm,Mock Inspector,MOCK DATA — replace with real readings
+64,2026-10-15T13:26:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,14,7.9957,mm,Mock Inspector,MOCK DATA — replace with real readings
+65,2026-10-15T13:43:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,15,8.0076,mm,Mock Inspector,MOCK DATA — replace with real readings
+66,2026-10-15T14:00:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,16,7.9885,mm,Mock Inspector,MOCK DATA — replace with real readings
+67,2026-10-15T14:17:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,17,8.0003,mm,Mock Inspector,MOCK DATA — replace with real readings
+68,2026-10-15T14:34:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,18,8.002,mm,Mock Inspector,MOCK DATA — replace with real readings
+69,2026-10-15T14:51:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,19,7.9975,mm,Mock Inspector,MOCK DATA — replace with real readings
+70,2026-10-15T15:08:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,20,8.0058,mm,Mock Inspector,MOCK DATA — replace with real readings
+71,2026-10-15T15:25:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,21,8.0046,mm,Mock Inspector,MOCK DATA — replace with real readings
+72,2026-10-15T15:42:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,22,8.0186,mm,Mock Inspector,MOCK DATA — replace with real readings
+73,2026-10-15T15:59:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,23,8.005,mm,Mock Inspector,MOCK DATA — replace with real readings
+74,2026-10-15T16:16:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,24,7.9951,mm,Mock Inspector,MOCK DATA — replace with real readings
+75,2026-10-15T16:33:46,VMC-01,4111,VMC Setup 1,Drilling 8.00mm,MOCK-BATCH-001,25,7.9955,mm,Mock Inspector,MOCK DATA — replace with real readings
+76,2026-10-15T16:50:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,1,8.5925,mm,Mock Inspector,MOCK DATA — replace with real readings
+77,2026-10-15T17:07:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,2,8.6086,mm,Mock Inspector,MOCK DATA — replace with real readings
+78,2026-10-15T17:24:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,3,8.5949,mm,Mock Inspector,MOCK DATA — replace with real readings
+79,2026-10-15T17:41:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,4,8.5994,mm,Mock Inspector,MOCK DATA — replace with real readings
+80,2026-10-15T17:58:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,5,8.6067,mm,Mock Inspector,MOCK DATA — replace with real readings
+81,2026-10-15T18:15:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,6,8.5935,mm,Mock Inspector,MOCK DATA — replace with real readings
+82,2026-10-15T18:32:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,7,8.5974,mm,Mock Inspector,MOCK DATA — replace with real readings
+83,2026-10-15T18:49:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,8,8.5834,mm,Mock Inspector,MOCK DATA — replace with real readings
+84,2026-10-15T19:06:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,9,8.5903,mm,Mock Inspector,MOCK DATA — replace with real readings
+85,2026-10-15T19:23:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,10,8.5949,mm,Mock Inspector,MOCK DATA — replace with real readings
+86,2026-10-15T19:40:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,11,8.6037,mm,Mock Inspector,MOCK DATA — replace with real readings
+87,2026-10-15T19:57:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,12,8.6107,mm,Mock Inspector,MOCK DATA — replace with real readings
+88,2026-10-15T20:14:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,13,8.5998,mm,Mock Inspector,MOCK DATA — replace with real readings
+89,2026-10-15T20:31:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,14,8.6024,mm,Mock Inspector,MOCK DATA — replace with real readings
+90,2026-10-15T20:48:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,15,8.6015,mm,Mock Inspector,MOCK DATA — replace with real readings
+91,2026-10-15T21:05:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,16,8.6098,mm,Mock Inspector,MOCK DATA — replace with real readings
+92,2026-10-15T21:22:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,17,8.608,mm,Mock Inspector,MOCK DATA — replace with real readings
+93,2026-10-15T21:39:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,18,8.6025,mm,Mock Inspector,MOCK DATA — replace with real readings
+94,2026-10-15T21:56:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,19,8.5909,mm,Mock Inspector,MOCK DATA — replace with real readings
+95,2026-10-15T22:13:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,20,8.6081,mm,Mock Inspector,MOCK DATA — replace with real readings
+96,2026-10-15T22:30:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,21,8.6034,mm,Mock Inspector,MOCK DATA — replace with real readings
+97,2026-10-15T22:47:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,22,8.611,mm,Mock Inspector,MOCK DATA — replace with real readings
+98,2026-10-15T23:04:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,23,8.5997,mm,Mock Inspector,MOCK DATA — replace with real readings
+99,2026-10-15T23:21:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,24,8.6176,mm,Mock Inspector,MOCK DATA — replace with real readings
+100,2026-10-15T23:38:46,VMC-01,4111,VMC Setup 1,Drilling 8.60mm,MOCK-BATCH-001,25,8.5968,mm,Mock Inspector,MOCK DATA — replace with real readings
+101,2026-10-15T23:55:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,1,18.5191,mm,Mock Inspector,MOCK DATA — replace with real readings
+102,2026-10-16T00:12:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,2,18.5014,mm,Mock Inspector,MOCK DATA — replace with real readings
+103,2026-10-16T00:29:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,3,18.4938,mm,Mock Inspector,MOCK DATA — replace with real readings
+104,2026-10-16T00:46:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,4,18.4865,mm,Mock Inspector,MOCK DATA — replace with real readings
+105,2026-10-16T01:03:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,5,18.4982,mm,Mock Inspector,MOCK DATA — replace with real readings
+106,2026-10-16T01:20:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,6,18.5171,mm,Mock Inspector,MOCK DATA — replace with real readings
+107,2026-10-16T01:37:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,7,18.5098,mm,Mock Inspector,MOCK DATA — replace with real readings
+108,2026-10-16T01:54:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,8,18.5083,mm,Mock Inspector,MOCK DATA — replace with real readings
+109,2026-10-16T02:11:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,9,18.4715,mm,Mock Inspector,MOCK DATA — replace with real readings
+110,2026-10-16T02:28:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,10,18.5085,mm,Mock Inspector,MOCK DATA — replace with real readings
+111,2026-10-16T02:45:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,11,18.5067,mm,Mock Inspector,MOCK DATA — replace with real readings
+112,2026-10-16T03:02:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,12,18.4934,mm,Mock Inspector,MOCK DATA — replace with real readings
+113,2026-10-16T03:19:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,13,18.4925,mm,Mock Inspector,MOCK DATA — replace with real readings
+114,2026-10-16T03:36:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,14,18.5,mm,Mock Inspector,MOCK DATA — replace with real readings
+115,2026-10-16T03:53:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,15,18.5207,mm,Mock Inspector,MOCK DATA — replace with real readings
+116,2026-10-16T04:10:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,16,18.4873,mm,Mock Inspector,MOCK DATA — replace with real readings
+117,2026-10-16T04:27:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,17,18.4949,mm,Mock Inspector,MOCK DATA — replace with real readings
+118,2026-10-16T04:44:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,18,18.5163,mm,Mock Inspector,MOCK DATA — replace with real readings
+119,2026-10-16T05:01:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,19,18.4946,mm,Mock Inspector,MOCK DATA — replace with real readings
+120,2026-10-16T05:18:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,20,18.4956,mm,Mock Inspector,MOCK DATA — replace with real readings
+121,2026-10-16T05:35:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,21,18.5012,mm,Mock Inspector,MOCK DATA — replace with real readings
+122,2026-10-16T05:52:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,22,18.4851,mm,Mock Inspector,MOCK DATA — replace with real readings
+123,2026-10-16T06:09:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,23,18.5026,mm,Mock Inspector,MOCK DATA — replace with real readings
+124,2026-10-16T06:26:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,24,18.4855,mm,Mock Inspector,MOCK DATA — replace with real readings
+125,2026-10-16T06:43:46,VMC-01,4111,VMC Setup 1,U-Drill 18.5mm,MOCK-BATCH-001,25,18.5106,mm,Mock Inspector,MOCK DATA — replace with real readings
+126,2026-10-16T07:00:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,1,18.9,mm,Mock Inspector,MOCK DATA — replace with real readings
+127,2026-10-16T07:17:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,2,18.9343,mm,Mock Inspector,MOCK DATA — replace with real readings
+128,2026-10-16T07:34:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,3,18.9042,mm,Mock Inspector,MOCK DATA — replace with real readings
+129,2026-10-16T07:51:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,4,18.9205,mm,Mock Inspector,MOCK DATA — replace with real readings
+130,2026-10-16T08:08:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,5,18.8805,mm,Mock Inspector,MOCK DATA — replace with real readings
+131,2026-10-16T08:25:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,6,18.8982,mm,Mock Inspector,MOCK DATA — replace with real readings
+132,2026-10-16T08:42:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,7,18.9048,mm,Mock Inspector,MOCK DATA — replace with real readings
+133,2026-10-16T08:59:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,8,18.9262,mm,Mock Inspector,MOCK DATA — replace with real readings
+134,2026-10-16T09:16:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,9,18.8748,mm,Mock Inspector,MOCK DATA — replace with real readings
+135,2026-10-16T09:33:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,10,18.9149,mm,Mock Inspector,MOCK DATA — replace with real readings
+136,2026-10-16T09:50:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,11,18.9089,mm,Mock Inspector,MOCK DATA — replace with real readings
+137,2026-10-16T10:07:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,12,18.923,mm,Mock Inspector,MOCK DATA — replace with real readings
+138,2026-10-16T10:24:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,13,18.9107,mm,Mock Inspector,MOCK DATA — replace with real readings
+139,2026-10-16T10:41:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,14,18.9008,mm,Mock Inspector,MOCK DATA — replace with real readings
+140,2026-10-16T10:58:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,15,18.8922,mm,Mock Inspector,MOCK DATA — replace with real readings
+141,2026-10-16T11:15:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,16,18.8813,mm,Mock Inspector,MOCK DATA — replace with real readings
+142,2026-10-16T11:32:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,17,18.9029,mm,Mock Inspector,MOCK DATA — replace with real readings
+143,2026-10-16T11:49:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,18,18.8971,mm,Mock Inspector,MOCK DATA — replace with real readings
+144,2026-10-16T12:06:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,19,18.9303,mm,Mock Inspector,MOCK DATA — replace with real readings
+145,2026-10-16T12:23:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,20,18.8908,mm,Mock Inspector,MOCK DATA — replace with real readings
+146,2026-10-16T12:40:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,21,18.9048,mm,Mock Inspector,MOCK DATA — replace with real readings
+147,2026-10-16T12:57:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,22,18.8765,mm,Mock Inspector,MOCK DATA — replace with real readings
+148,2026-10-16T13:14:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,23,18.8941,mm,Mock Inspector,MOCK DATA — replace with real readings
+149,2026-10-16T13:31:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,24,18.9039,mm,Mock Inspector,MOCK DATA — replace with real readings
+150,2026-10-16T13:48:46,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,MOCK-BATCH-001,25,18.9124,mm,Mock Inspector,MOCK DATA — replace with real readings
+151,2026-10-16T14:05:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,1,30.1448,deg,Mock Inspector,MOCK DATA — replace with real readings
+152,2026-10-16T14:22:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,2,29.9956,deg,Mock Inspector,MOCK DATA — replace with real readings
+153,2026-10-16T14:39:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,3,29.8883,deg,Mock Inspector,MOCK DATA — replace with real readings
+154,2026-10-16T14:56:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,4,30.0458,deg,Mock Inspector,MOCK DATA — replace with real readings
+155,2026-10-16T15:13:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,5,30.0517,deg,Mock Inspector,MOCK DATA — replace with real readings
+156,2026-10-16T15:30:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,6,30.0492,deg,Mock Inspector,MOCK DATA — replace with real readings
+157,2026-10-16T15:47:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,7,29.93,deg,Mock Inspector,MOCK DATA — replace with real readings
+158,2026-10-16T16:04:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,8,30.1133,deg,Mock Inspector,MOCK DATA — replace with real readings
+159,2026-10-16T16:21:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,9,30.0088,deg,Mock Inspector,MOCK DATA — replace with real readings
+160,2026-10-16T16:38:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,10,30.07,deg,Mock Inspector,MOCK DATA — replace with real readings
+161,2026-10-16T16:55:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,11,30.1274,deg,Mock Inspector,MOCK DATA — replace with real readings
+162,2026-10-16T17:12:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,12,30.0609,deg,Mock Inspector,MOCK DATA — replace with real readings
+163,2026-10-16T17:29:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,13,30.0287,deg,Mock Inspector,MOCK DATA — replace with real readings
+164,2026-10-16T17:46:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,14,30.2153,deg,Mock Inspector,MOCK DATA — replace with real readings
+165,2026-10-16T18:03:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,15,30.0244,deg,Mock Inspector,MOCK DATA — replace with real readings
+166,2026-10-16T18:20:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,16,29.9704,deg,Mock Inspector,MOCK DATA — replace with real readings
+167,2026-10-16T18:37:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,17,30.0112,deg,Mock Inspector,MOCK DATA — replace with real readings
+168,2026-10-16T18:54:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,18,30.1483,deg,Mock Inspector,MOCK DATA — replace with real readings
+169,2026-10-16T19:11:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,19,30.0119,deg,Mock Inspector,MOCK DATA — replace with real readings
+170,2026-10-16T19:28:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,20,30.0519,deg,Mock Inspector,MOCK DATA — replace with real readings
+171,2026-10-16T19:45:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,21,30.1196,deg,Mock Inspector,MOCK DATA — replace with real readings
+172,2026-10-16T20:02:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,22,29.9487,deg,Mock Inspector,MOCK DATA — replace with real readings
+173,2026-10-16T20:19:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,23,29.8273,deg,Mock Inspector,MOCK DATA — replace with real readings
+174,2026-10-16T20:36:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,24,30.0299,deg,Mock Inspector,MOCK DATA — replace with real readings
+175,2026-10-16T20:53:46,VMC-01,4111,VMC Setup 1,Chamfer 30deg,MOCK-BATCH-001,25,30.023,deg,Mock Inspector,MOCK DATA — replace with real readings
+176,2026-10-16T21:10:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,1,20.9903,mm,Mock Inspector,MOCK DATA — replace with real readings
+177,2026-10-16T21:27:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,2,21.0139,mm,Mock Inspector,MOCK DATA — replace with real readings
+178,2026-10-16T21:44:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,3,21.0097,mm,Mock Inspector,MOCK DATA — replace with real readings
+179,2026-10-16T22:01:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,4,20.9841,mm,Mock Inspector,MOCK DATA — replace with real readings
+180,2026-10-16T22:18:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,5,21.0083,mm,Mock Inspector,MOCK DATA — replace with real readings
+181,2026-10-16T22:35:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,6,20.9969,mm,Mock Inspector,MOCK DATA — replace with real readings
+182,2026-10-16T22:52:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,7,20.9763,mm,Mock Inspector,MOCK DATA — replace with real readings
+183,2026-10-16T23:09:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,8,21.0072,mm,Mock Inspector,MOCK DATA — replace with real readings
+184,2026-10-16T23:26:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,9,20.9993,mm,Mock Inspector,MOCK DATA — replace with real readings
+185,2026-10-16T23:43:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,10,20.9881,mm,Mock Inspector,MOCK DATA — replace with real readings
+186,2026-10-17T00:00:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,11,21.0084,mm,Mock Inspector,MOCK DATA — replace with real readings
+187,2026-10-17T00:17:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,12,21.0078,mm,Mock Inspector,MOCK DATA — replace with real readings
+188,2026-10-17T00:34:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,13,20.9908,mm,Mock Inspector,MOCK DATA — replace with real readings
+189,2026-10-17T00:51:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,14,21.0064,mm,Mock Inspector,MOCK DATA — replace with real readings
+190,2026-10-17T01:08:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,15,21.0162,mm,Mock Inspector,MOCK DATA — replace with real readings
+191,2026-10-17T01:25:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,16,20.9886,mm,Mock Inspector,MOCK DATA — replace with real readings
+192,2026-10-17T01:42:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,17,21.0061,mm,Mock Inspector,MOCK DATA — replace with real readings
+193,2026-10-17T01:59:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,18,21.0,mm,Mock Inspector,MOCK DATA — replace with real readings
+194,2026-10-17T02:16:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,19,21.0363,mm,Mock Inspector,MOCK DATA — replace with real readings
+195,2026-10-17T02:33:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,20,20.9702,mm,Mock Inspector,MOCK DATA — replace with real readings
+196,2026-10-17T02:50:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,21,21.0111,mm,Mock Inspector,MOCK DATA — replace with real readings
+197,2026-10-17T03:07:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,22,20.9951,mm,Mock Inspector,MOCK DATA — replace with real readings
+198,2026-10-17T03:24:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,23,20.9984,mm,Mock Inspector,MOCK DATA — replace with real readings
+199,2026-10-17T03:41:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,24,21.0304,mm,Mock Inspector,MOCK DATA — replace with real readings
+200,2026-10-17T03:58:46,VMC-01,4111,VMC Setup 2,Face Milling Dim1 (21.0mm),MOCK-BATCH-001,25,20.9999,mm,Mock Inspector,MOCK DATA — replace with real readings
+201,2026-10-17T04:15:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,1,15.0291,mm,Mock Inspector,MOCK DATA — replace with real readings
+202,2026-10-17T04:32:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,2,14.9943,mm,Mock Inspector,MOCK DATA — replace with real readings
+203,2026-10-17T04:49:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,3,15.0046,mm,Mock Inspector,MOCK DATA — replace with real readings
+204,2026-10-17T05:06:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,4,14.9936,mm,Mock Inspector,MOCK DATA — replace with real readings
+205,2026-10-17T05:23:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,5,14.991,mm,Mock Inspector,MOCK DATA — replace with real readings
+206,2026-10-17T05:40:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,6,15.0008,mm,Mock Inspector,MOCK DATA — replace with real readings
+207,2026-10-17T05:57:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,7,14.9963,mm,Mock Inspector,MOCK DATA — replace with real readings
+208,2026-10-17T06:14:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,8,15.0026,mm,Mock Inspector,MOCK DATA — replace with real readings
+209,2026-10-17T06:31:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,9,14.9726,mm,Mock Inspector,MOCK DATA — replace with real readings
+210,2026-10-17T06:48:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,10,15.026,mm,Mock Inspector,MOCK DATA — replace with real readings
+211,2026-10-17T07:05:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,11,14.9978,mm,Mock Inspector,MOCK DATA — replace with real readings
+212,2026-10-17T07:22:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,12,15.0227,mm,Mock Inspector,MOCK DATA — replace with real readings
+213,2026-10-17T07:39:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,13,14.9869,mm,Mock Inspector,MOCK DATA — replace with real readings
+214,2026-10-17T07:56:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,14,15.0038,mm,Mock Inspector,MOCK DATA — replace with real readings
+215,2026-10-17T08:13:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,15,15.0411,mm,Mock Inspector,MOCK DATA — replace with real readings
+216,2026-10-17T08:30:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,16,14.9887,mm,Mock Inspector,MOCK DATA — replace with real readings
+217,2026-10-17T08:47:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,17,14.9806,mm,Mock Inspector,MOCK DATA — replace with real readings
+218,2026-10-17T09:04:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,18,14.9929,mm,Mock Inspector,MOCK DATA — replace with real readings
+219,2026-10-17T09:21:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,19,15.0061,mm,Mock Inspector,MOCK DATA — replace with real readings
+220,2026-10-17T09:38:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,20,15.009,mm,Mock Inspector,MOCK DATA — replace with real readings
+221,2026-10-17T09:55:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,21,15.0168,mm,Mock Inspector,MOCK DATA — replace with real readings
+222,2026-10-17T10:12:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,22,14.9967,mm,Mock Inspector,MOCK DATA — replace with real readings
+223,2026-10-17T10:29:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,23,14.9792,mm,Mock Inspector,MOCK DATA — replace with real readings
+224,2026-10-17T10:46:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,24,14.9943,mm,Mock Inspector,MOCK DATA — replace with real readings
+225,2026-10-17T11:03:46,VMC-01,4111,VMC Setup 2,Face Milling Dim2 (15.0mm),MOCK-BATCH-001,25,15.0161,mm,Mock Inspector,MOCK DATA — replace with real readings
+226,2026-10-17T11:20:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,1,30.0466,deg,Mock Inspector,MOCK DATA — replace with real readings
+227,2026-10-17T11:37:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,2,29.8043,deg,Mock Inspector,MOCK DATA — replace with real readings
+228,2026-10-17T11:54:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,3,29.9965,deg,Mock Inspector,MOCK DATA — replace with real readings
+229,2026-10-17T12:11:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,4,30.1398,deg,Mock Inspector,MOCK DATA — replace with real readings
+230,2026-10-17T12:28:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,5,30.2127,deg,Mock Inspector,MOCK DATA — replace with real readings
+231,2026-10-17T12:45:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,6,30.0562,deg,Mock Inspector,MOCK DATA — replace with real readings
+232,2026-10-17T13:02:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,7,30.0309,deg,Mock Inspector,MOCK DATA — replace with real readings
+233,2026-10-17T13:19:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,8,29.876,deg,Mock Inspector,MOCK DATA — replace with real readings
+234,2026-10-17T13:36:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,9,29.9157,deg,Mock Inspector,MOCK DATA — replace with real readings
+235,2026-10-17T13:53:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,10,30.0047,deg,Mock Inspector,MOCK DATA — replace with real readings
+236,2026-10-17T14:10:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,11,30.0503,deg,Mock Inspector,MOCK DATA — replace with real readings
+237,2026-10-17T14:27:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,12,30.058,deg,Mock Inspector,MOCK DATA — replace with real readings
+238,2026-10-17T14:44:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,13,29.9522,deg,Mock Inspector,MOCK DATA — replace with real readings
+239,2026-10-17T15:01:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,14,29.8848,deg,Mock Inspector,MOCK DATA — replace with real readings
+240,2026-10-17T15:18:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,15,29.9222,deg,Mock Inspector,MOCK DATA — replace with real readings
+241,2026-10-17T15:35:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,16,29.8843,deg,Mock Inspector,MOCK DATA — replace with real readings
+242,2026-10-17T15:52:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,17,30.0643,deg,Mock Inspector,MOCK DATA — replace with real readings
+243,2026-10-17T16:09:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,18,29.7688,deg,Mock Inspector,MOCK DATA — replace with real readings
+244,2026-10-17T16:26:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,19,29.9667,deg,Mock Inspector,MOCK DATA — replace with real readings
+245,2026-10-17T16:43:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,20,30.045,deg,Mock Inspector,MOCK DATA — replace with real readings
+246,2026-10-17T17:00:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,21,30.1522,deg,Mock Inspector,MOCK DATA — replace with real readings
+247,2026-10-17T17:17:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,22,30.0071,deg,Mock Inspector,MOCK DATA — replace with real readings
+248,2026-10-17T17:34:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,23,30.1001,deg,Mock Inspector,MOCK DATA — replace with real readings
+249,2026-10-17T17:51:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,24,29.9601,deg,Mock Inspector,MOCK DATA — replace with real readings
+250,2026-10-17T18:08:46,VMC-01,4111,VMC Setup 2,Chamfer 30deg,MOCK-BATCH-001,25,29.9256,deg,Mock Inspector,MOCK DATA — replace with real readings
+251,2026-10-17T18:25:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,1,19.9885,mm,Mock Inspector,MOCK DATA — replace with real readings
+252,2026-10-17T18:42:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,2,20.026,mm,Mock Inspector,MOCK DATA — replace with real readings
+253,2026-10-17T18:59:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,3,20.0169,mm,Mock Inspector,MOCK DATA — replace with real readings
+254,2026-10-17T19:16:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,4,20.0083,mm,Mock Inspector,MOCK DATA — replace with real readings
+255,2026-10-17T19:33:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,5,20.0566,mm,Mock Inspector,MOCK DATA — replace with real readings
+256,2026-10-17T19:50:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,6,19.9995,mm,Mock Inspector,MOCK DATA — replace with real readings
+257,2026-10-17T20:07:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,7,20.0105,mm,Mock Inspector,MOCK DATA — replace with real readings
+258,2026-10-17T20:24:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,8,20.0052,mm,Mock Inspector,MOCK DATA — replace with real readings
+259,2026-10-17T20:41:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,9,19.9962,mm,Mock Inspector,MOCK DATA — replace with real readings
+260,2026-10-17T20:58:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,10,20.0394,mm,Mock Inspector,MOCK DATA — replace with real readings
+261,2026-10-17T21:15:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,11,20.0256,mm,Mock Inspector,MOCK DATA — replace with real readings
+262,2026-10-17T21:32:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,12,19.9762,mm,Mock Inspector,MOCK DATA — replace with real readings
+263,2026-10-17T21:49:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,13,19.9932,mm,Mock Inspector,MOCK DATA — replace with real readings
+264,2026-10-17T22:06:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,14,20.0073,mm,Mock Inspector,MOCK DATA — replace with real readings
+265,2026-10-17T22:23:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,15,20.0133,mm,Mock Inspector,MOCK DATA — replace with real readings
+266,2026-10-17T22:40:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,16,19.9771,mm,Mock Inspector,MOCK DATA — replace with real readings
+267,2026-10-17T22:57:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,17,19.9617,mm,Mock Inspector,MOCK DATA — replace with real readings
+268,2026-10-17T23:14:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,18,19.9676,mm,Mock Inspector,MOCK DATA — replace with real readings
+269,2026-10-17T23:31:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,19,19.9988,mm,Mock Inspector,MOCK DATA — replace with real readings
+270,2026-10-17T23:48:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,20,19.9982,mm,Mock Inspector,MOCK DATA — replace with real readings
+271,2026-10-18T00:05:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,21,20.0059,mm,Mock Inspector,MOCK DATA — replace with real readings
+272,2026-10-18T00:22:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,22,19.9869,mm,Mock Inspector,MOCK DATA — replace with real readings
+273,2026-10-18T00:39:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,23,19.9792,mm,Mock Inspector,MOCK DATA — replace with real readings
+274,2026-10-18T00:56:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,24,19.9656,mm,Mock Inspector,MOCK DATA — replace with real readings
+275,2026-10-18T01:13:46,VMC-01,4111,VMC Setup 3,Face Milling 20mm Cutter,MOCK-BATCH-001,25,20.0056,mm,Mock Inspector,MOCK DATA — replace with real readings
+276,2026-10-18T01:30:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,1,10.8037,mm,Mock Inspector,MOCK DATA — replace with real readings
+277,2026-10-18T01:47:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,2,10.8099,mm,Mock Inspector,MOCK DATA — replace with real readings
+278,2026-10-18T02:04:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,3,10.8079,mm,Mock Inspector,MOCK DATA — replace with real readings
+279,2026-10-18T02:21:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,4,10.7981,mm,Mock Inspector,MOCK DATA — replace with real readings
+280,2026-10-18T02:38:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,5,10.8135,mm,Mock Inspector,MOCK DATA — replace with real readings
+281,2026-10-18T02:55:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,6,10.7986,mm,Mock Inspector,MOCK DATA — replace with real readings
+282,2026-10-18T03:12:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,7,10.7934,mm,Mock Inspector,MOCK DATA — replace with real readings
+283,2026-10-18T03:29:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,8,10.7948,mm,Mock Inspector,MOCK DATA — replace with real readings
+284,2026-10-18T03:46:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,9,10.7942,mm,Mock Inspector,MOCK DATA — replace with real readings
+285,2026-10-18T04:03:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,10,10.7783,mm,Mock Inspector,MOCK DATA — replace with real readings
+286,2026-10-18T04:20:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,11,10.8016,mm,Mock Inspector,MOCK DATA — replace with real readings
+287,2026-10-18T04:37:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,12,10.8025,mm,Mock Inspector,MOCK DATA — replace with real readings
+288,2026-10-18T04:54:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,13,10.7964,mm,Mock Inspector,MOCK DATA — replace with real readings
+289,2026-10-18T05:11:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,14,10.7929,mm,Mock Inspector,MOCK DATA — replace with real readings
+290,2026-10-18T05:28:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,15,10.8037,mm,Mock Inspector,MOCK DATA — replace with real readings
+291,2026-10-18T05:45:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,16,10.8172,mm,Mock Inspector,MOCK DATA — replace with real readings
+292,2026-10-18T06:02:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,17,10.8004,mm,Mock Inspector,MOCK DATA — replace with real readings
+293,2026-10-18T06:19:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,18,10.7949,mm,Mock Inspector,MOCK DATA — replace with real readings
+294,2026-10-18T06:36:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,19,10.7941,mm,Mock Inspector,MOCK DATA — replace with real readings
+295,2026-10-18T06:53:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,20,10.7993,mm,Mock Inspector,MOCK DATA — replace with real readings
+296,2026-10-18T07:10:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,21,10.7874,mm,Mock Inspector,MOCK DATA — replace with real readings
+297,2026-10-18T07:27:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,22,10.7987,mm,Mock Inspector,MOCK DATA — replace with real readings
+298,2026-10-18T07:44:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,23,10.8006,mm,Mock Inspector,MOCK DATA — replace with real readings
+299,2026-10-18T08:01:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,24,10.8184,mm,Mock Inspector,MOCK DATA — replace with real readings
+300,2026-10-18T08:18:46,VMC-01,4111,VMC Setup 3,Drill 10.8mm,MOCK-BATCH-001,25,10.8094,mm,Mock Inspector,MOCK DATA — replace with real readings
+301,2026-10-18T08:35:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,1,45.1241,deg,Mock Inspector,MOCK DATA — replace with real readings
+302,2026-10-18T08:52:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,2,44.9144,deg,Mock Inspector,MOCK DATA — replace with real readings
+303,2026-10-18T09:09:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,3,45.0804,deg,Mock Inspector,MOCK DATA — replace with real readings
+304,2026-10-18T09:26:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,4,44.8633,deg,Mock Inspector,MOCK DATA — replace with real readings
+305,2026-10-18T09:43:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,5,45.0374,deg,Mock Inspector,MOCK DATA — replace with real readings
+306,2026-10-18T10:00:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,6,45.0502,deg,Mock Inspector,MOCK DATA — replace with real readings
+307,2026-10-18T10:17:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,7,44.908,deg,Mock Inspector,MOCK DATA — replace with real readings
+308,2026-10-18T10:34:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,8,45.2399,deg,Mock Inspector,MOCK DATA — replace with real readings
+309,2026-10-18T10:51:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,9,45.0681,deg,Mock Inspector,MOCK DATA — replace with real readings
+310,2026-10-18T11:08:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,10,44.7717,deg,Mock Inspector,MOCK DATA — replace with real readings
+311,2026-10-18T11:25:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,11,45.0663,deg,Mock Inspector,MOCK DATA — replace with real readings
+312,2026-10-18T11:42:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,12,44.9511,deg,Mock Inspector,MOCK DATA — replace with real readings
+313,2026-10-18T11:59:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,13,45.0002,deg,Mock Inspector,MOCK DATA — replace with real readings
+314,2026-10-18T12:16:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,14,45.0559,deg,Mock Inspector,MOCK DATA — replace with real readings
+315,2026-10-18T12:33:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,15,45.0469,deg,Mock Inspector,MOCK DATA — replace with real readings
+316,2026-10-18T12:50:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,16,44.7553,deg,Mock Inspector,MOCK DATA — replace with real readings
+317,2026-10-18T13:07:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,17,44.861,deg,Mock Inspector,MOCK DATA — replace with real readings
+318,2026-10-18T13:24:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,18,45.0927,deg,Mock Inspector,MOCK DATA — replace with real readings
+319,2026-10-18T13:41:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,19,45.1561,deg,Mock Inspector,MOCK DATA — replace with real readings
+320,2026-10-18T13:58:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,20,45.2284,deg,Mock Inspector,MOCK DATA — replace with real readings
+321,2026-10-18T14:15:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,21,45.2164,deg,Mock Inspector,MOCK DATA — replace with real readings
+322,2026-10-18T14:32:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,22,44.7533,deg,Mock Inspector,MOCK DATA — replace with real readings
+323,2026-10-18T14:49:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,23,45.0923,deg,Mock Inspector,MOCK DATA — replace with real readings
+324,2026-10-18T15:06:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,24,44.77,deg,Mock Inspector,MOCK DATA — replace with real readings
+325,2026-10-18T15:23:46,VMC-01,4111,VMC Setup 3,Chamfer 45deg,MOCK-BATCH-001,25,45.1936,deg,Mock Inspector,MOCK DATA — replace with real readings
+326,,VMC-01,4111,,,,,18.901,mm,Imported,
+327,,VMC-01,4111,,,,,18.899,mm,Imported,
+328,,VMC-01,4111,,,,,18.901,mm,Imported,
+329,,VMC-01,4111,,,,,18.899,mm,Imported,
+330,2026-10-22T19:45:00,VMC-01,4111,VMC Setup 1,Finish Bore 18.90mm,1,1,18.901,mm,rahul,do it

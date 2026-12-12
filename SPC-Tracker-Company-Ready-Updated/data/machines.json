@@ -1,0 +1,9 @@
+[
+  {
+    "code": "VMC-01",
+    "name": "Vertical Machining Center 1",
+    "department": "Production",
+    "status": "Running",
+    "notes": "Outer Cover 4111 \u2014 all 3 setups"
+  }
+]

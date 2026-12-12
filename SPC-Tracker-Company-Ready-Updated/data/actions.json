@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1",
+    "defect_id": "",
+    "problem": "Finish bore oversize (mock)",
+    "root_cause": "Tool wear",
+    "action": "Replace boring insert",
+    "owner": "Maintenance",
+    "due_date": "2026-10-28",
+    "status": "Open",
+    "remarks": "MOCK RECORD"
+  }
+]

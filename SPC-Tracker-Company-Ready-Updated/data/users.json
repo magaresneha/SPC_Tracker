@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1",
+    "name": "Admin",
+    "email": "admin@spctracker.local",
+    "password_hash": "scrypt:32768:8:1$WUFvcI6yGBQPTRXy$7120a05b8308f27e9468156b520af38a9e19e839a4c7474ab800d587c90aef4d8de7fd6f04ee9ebe42d9cd469ff3c32846585068113940ff4bbe365b4d192246",
+    "role": "admin",
+    "active": true,
+    "created_at": "2026-10-21T19:18:46",
+    "reset_token": null,
+    "reset_token_expiry": null
+  }
+]

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Defects — SPC Tracker{% endblock %}
+{% block heading %}Defect & Pareto Analysis{% endblock %}
+{% block subheading %}Record defects and identify the largest quality contributors.{% endblock %}
+
+{% block content %}
+<div class="grid3">
+  <div class="card panel">
+    <h3>📊 Defect Distribution</h3>
+    {% if defect_counts %}
+      <div style="height:320px"><canvas id="defectChart"></canvas></div>
+    {% else %}
+      <div class="empty" style="padding:40px">No defect data.</div>
+    {% endif %}
+  </div>
+
+  <div class="card panel" style="grid-column:span 2">
+    <div class="toolbar">
+      <h3>Defect Register</h3>
+      <button class="btn btn-primary"
+              onclick="document.getElementById('add-defect').scrollIntoView({behavior:'smooth'})">
+        ＋ Log Defect
+      </button>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Time</th><th>Type</th><th>Severity</th><th>Machine</th><th>Part Ref</th><th>Description</th><th>Del</th></tr>
+        </thead>
+        <tbody>
+          {% for d in defects %}
+            <tr>
+              <td>
+                {% if d.timestamp and d.timestamp == d.timestamp %}
+                  {{ d.timestamp.strftime('%d %b %H:%M') if d.timestamp is not string else d.timestamp[:16] }}
+                {% else %}—{% endif %}
+              </td>
+              <td><b>{{ d.defect_type }}</b></td>
+              <td>
+                <span class="pill
+                  {% if d.severity in ['Critical','High'] %}bad
+                  {% elif d.severity=='Medium' %}warn
+                  {% else %}good{% endif %}">
+                  {{ d.severity }}
+                </span>
+              </td>
+              <td>{{ d.machine_code }}</td>
+              <td>{{ d.part_ref or '—' }}</td>
+              <td><small>{{ d.description or '—' }}</small></td>
+              <td>
+                <form method="post" onsubmit="return confirm('Delete this defect?')">
+                  <input type="hidden" name="_action" value="delete">
+                  <input type="hidden" name="defect_id" value="{{ d.id }}">
+                  <button class="btn btn-danger" style="padding:6px 10px">✕</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="muted" style="text-align:center;padding:24px">No defect records.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="add-defect" class="card panel" style="margin-top:14px">
+  <h3>＋ Log Defect</h3>
+  <form method="post">
+    <input type="hidden" name="_action" value="add">
+    <div class="form-grid">
+      <div class="field">
+        <label>Machine *</label>
+        <select class="select" name="machine_code" required>
+          <option value="">— select —</option>
+          {% for m in machines %}
+            <option value="{{ m.code }}">{{ m.code }} — {{ m.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Product *</label>
+        <select class="select" name="part_number" required>
+          <option value="">— select —</option>
+          {% for p in products %}
+            <option value="{{ p.part_number }}">{{ p.part_number }} — {{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Defect Type *</label>
+        <select class="select" name="defect_type" required>
+          <option>Dimensional Error</option>
+          <option>Scratch</option>
+          <option>Burr</option>
+          <option>Crack</option>
+          <option>Surface Finish</option>
+          <option>Material Defect</option>
+          <option>Bore Oversize</option>
+          <option>Bore Undersize</option>
+          <option>Tool Mark</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Severity</label>
+        <select class="select" name="severity">
+          <option>Low</option><option selected>Medium</option>
+          <option>High</option><option>Critical</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Part Reference / Serial</label>
+        <input class="input" name="part_ref" placeholder="P-1001">
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <input class="input" name="description" placeholder="Brief description of the defect">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary">Save Defect</button>
+    </div>
+  </form>
+</div>
+
+<script>
+(function(){
+  const dc = {{ defect_counts|tojson }};
+  if (!dc.length) return;
+  new Chart(document.getElementById('defectChart'), {
+    type:'bar',
+    data:{ labels: dc.map(x=>x[0]), datasets:[{
+      label:'Defects', data: dc.map(x=>x[1]),
+      backgroundColor:'#1677ff', borderRadius:7
+    }]},
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false }}, scales:{ x:{ beginAtZero:true }}}
+  });
+})();
+</script>
+{% endblock %}

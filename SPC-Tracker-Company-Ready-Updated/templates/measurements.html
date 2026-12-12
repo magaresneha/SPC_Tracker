@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% block title %}Measurements — SPC Tracker{% endblock %}
+{% block heading %}Measurement Center{% endblock %}
+{% block subheading %}Capture, filter, import and export production measurements.{% endblock %}
+
+{% block content %}
+<div class="card panel">
+  <div class="toolbar">
+    <h3>Measurement Records
+      <span class="muted" style="font-size:12px;font-weight:400">
+        — {{ rows|length }} of {{ total_unfiltered }} shown
+      </span>
+    </h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-light"
+         href="{{ url_for('export_measurements', machine_code=mc_filter, part_number=pn_filter, batch=batch_filter, date_from=date_from, date_to=date_to, format='csv') }}">
+        ⇩ CSV
+      </a>
+      <a class="btn btn-light"
+         href="{{ url_for('export_measurements', machine_code=mc_filter, part_number=pn_filter, batch=batch_filter, date_from=date_from, date_to=date_to, format='xlsx') }}">
+        ⇩ Excel
+      </a>
+      <button class="btn btn-primary"
+              onclick="document.getElementById('add-measurement').scrollIntoView({behavior:'smooth'})">
+        ＋ Add
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <form class="filters" method="get" style="margin-bottom:12px">
+    <select class="select" name="machine_code" style="min-width:120px">
+      <option value="">All Machines</option>
+      {% for m in machines %}
+        <option value="{{ m.code }}" {{ 'selected' if mc_filter==m.code }}>{{ m.code }}</option>
+      {% endfor %}
+    </select>
+    <select class="select" name="part_number" style="min-width:120px">
+      <option value="">All Products</option>
+      {% for p in products %}
+        <option value="{{ p.part_number }}" {{ 'selected' if pn_filter==p.part_number }}>
+          {{ p.part_number }} — {{ p.name }}
+        </option>
+      {% endfor %}
+    </select>
+    <select class="select" name="vmc_setup" style="min-width:140px">
+      <option value="">All Setups</option>
+      {% for s in unique_setups %}
+        <option {{ 'selected' if setup_filter==s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <input class="input" name="operation" placeholder="Operation" value="{{ op_filter }}" style="width:160px">
+    <input class="input" name="batch" placeholder="Batch/Lot" value="{{ batch_filter }}" style="width:120px">
+    <input class="input" type="date" name="date_from" value="{{ date_from }}">
+    <input class="input" type="date" name="date_to" value="{{ date_to }}">
+    <button class="btn btn-light">Filter</button>
+    <a class="btn btn-light" href="{{ url_for('measurements') }}">Clear</a>
+  </form>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th><th>Time</th><th>Machine</th><th>Part</th>
+          <th>Setup</th><th>Operation</th><th>Batch</th>
+          <th>Sample</th><th>Value</th><th>Operator</th>
+          <th>Spec</th><th>Del</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.timestamp or '—' }}</td>
+            <td><b>{{ row.machine_code }}</b></td>
+            <td>{{ row.part_number }}</td>
+            <td>{{ row.vmc_setup or '—' }}</td>
+            <td>{{ row.operation or '—' }}</td>
+            <td>{{ row.batch_number or '—' }}</td>
+            <td>{{ row.sample_number or '—' }}</td>
+            <td><b>{{ row.value }}</b> {{ row.unit }}</td>
+            <td>{{ row.operator }}</td>
+            <td><span class="pill {{ row.spec_class }}">{{ row.spec_status }}</span></td>
+            <td>
+              <form method="post" action="{{ url_for('delete_measurement', row_id=row.id) }}"
+                    onsubmit="return confirm('Delete this measurement?')">
+                <button class="btn btn-danger" style="padding:6px 10px">✕</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="12" class="muted" style="text-align:center;padding:24px">No records match the filter.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Bottom panels -->
+<div class="grid3" style="margin-top:14px">
+  <!-- Manual entry -->
+  <div id="add-measurement" class="card panel">
+    <h3>＋ Manual Measurement</h3>
+    <form method="post">
+      <div class="field">
+        <label>Machine *</label>
+        <select class="select" name="machine_code" required>
+          <option value="">— select —</option>
+          {% for m in machines %}
+            <option value="{{ m.code }}">{{ m.code }} — {{ m.name }}</option>
+          {% endfor %}
+        </select>
+      </div><br>
+      <div class="field">
+        <label>Product / Part Number *</label>
+        <select class="select" name="part_number" required>
+          <option value="">— select —</option>
+          {% for p in products %}
+            <option value="{{ p.part_number }}">{{ p.part_number }} — {{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div><br>
+      <div class="field">
+        <label>VMC Setup</label>
+        <input class="input" name="vmc_setup" placeholder="VMC Setup 1" list="setup-list">
+        <datalist id="setup-list">{% for s in unique_setups %}<option value="{{ s }}">{% endfor %}</datalist>
+      </div><br>
+      <div class="field">
+        <label>Operation</label>
+        <input class="input" name="operation" placeholder="Finish Bore 18.90mm" list="op-list">
+        <datalist id="op-list">{% for o in unique_ops %}<option value="{{ o }}">{% endfor %}</datalist>
+      </div><br>
+      <div class="field">
+        <label>Batch / Lot</label>
+        <input class="input" name="batch_number" placeholder="BATCH-001">
+      </div><br>
+      <div class="field">
+        <label>Sample Number</label>
+        <input class="input" type="number" name="sample_number" value="1" min="1">
+      </div><br>
+      <div class="field">
+        <label>Measured Value *</label>
+        <input class="input" type="number" step="0.0001" name="value" placeholder="18.9020" required>
+      </div><br>
+      <div class="field">
+        <label>Unit</label>
+        <input class="input" name="unit" value="mm">
+      </div><br>
+      <div class="field">
+        <label>Operator</label>
+        <input class="input" name="operator" value="Operator">
+      </div><br>
+      <div class="field">
+        <label>Date/Time <span class="muted">(blank = now)</span></label>
+        <input class="input" type="datetime-local" name="timestamp">
+      </div><br>
+      <div class="field">
+        <label>Remarks</label>
+        <input class="input" name="remarks">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary">Record</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Import -->
+  <div class="card panel">
+    <h3>⇧ Import Company Data</h3>
+    <p class="muted" style="font-size:12px">
+      Upload <b>.CSV</b> or <b>.XLSX</b>. Each row is validated individually.
+      Invalid rows are skipped with a downloadable error report.
+    </p>
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('import_csv') }}">
+      <input class="input" type="file" name="file" accept=".csv,.xlsx" required>
+      <div class="form-actions">
+        <button class="btn btn-green">Import</button>
+        <a class="btn btn-light" href="{{ url_for('measurement_template') }}">⇩ Template</a>
+      </div>
+    </form>
+    {% if import_error_key %}
+      <div style="margin-top:12px;padding:10px;background:#fff4df;border-radius:8px">
+        <b style="color:#8b5b00">Some rows were skipped.</b><br>
+        <a class="btn btn-light" style="margin-top:8px"
+           href="{{ url_for('import_errors', key=import_error_key) }}">
+          ⇩ Download Error Report
+        </a>
+      </div>
+    {% endif %}
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <div class="info-row"><b>Required</b><span class="muted">machine_code, part_number, value</span></div>
+    <div class="info-row"><b>Optional</b><span class="muted">vmc_setup, operation, batch_number, unit, operator, timestamp</span></div>
+  </div>
+
+  <!-- Info -->
+  <div class="card panel">
+    <h3>💡 Tips</h3>
+    <div class="info-row"><b>Shown</b><span>{{ rows|length }}</span></div>
+    <div class="info-row"><b>Total</b><span>{{ total_unfiltered }}</span></div>
+    <div class="info-row"><b>Storage</b><span>data/measurements.csv</span></div>
+    <div class="info-row"><b>Charts</b><span>Chart.js 4</span></div>
+    <p class="muted" style="font-size:12px;margin-top:12px">
+      Machine codes and part numbers must match exactly what is in
+      <a href="{{ url_for('machines') }}">Machines</a> and
+      <a href="{{ url_for('products') }}">Products</a>.
+    </p>
+    <div class="form-actions" style="margin-top:12px">
+      <a class="btn btn-light" href="{{ url_for('analysis') }}">📈 SPC Analysis</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

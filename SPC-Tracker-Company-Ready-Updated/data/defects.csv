@@ -1,0 +1,2 @@
+id,timestamp,machine_code,part_number,defect_type,severity,part_ref,description
+1,2026-10-21T19:18:46,VMC-01,4111,Dimensional Error,Medium,MOCK-001,MOCK RECORD

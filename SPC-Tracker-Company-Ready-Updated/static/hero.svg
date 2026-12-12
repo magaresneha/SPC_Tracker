@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+<defs><linearGradient id="bg" x1="0" x2="1"><stop stop-color="#071a2d"/><stop offset="1" stop-color="#164c76"/></linearGradient><linearGradient id="steel" x1="0" x2="1"><stop stop-color="#8795a5"/><stop offset=".5" stop-color="#dbe5ee"/><stop offset="1" stop-color="#566575"/></linearGradient></defs>
+<rect width="1600" height="520" fill="url(#bg)"/>
+<g opacity=".15" stroke="#fff"><path d="M0 420L1600 80M0 470L1600 130M0 520L1600 180"/></g>
+<g transform="translate(1070,70)">
+<rect x="110" y="80" width="330" height="230" rx="18" fill="#102b42" stroke="#83b8e7" stroke-width="5"/>
+<rect x="145" y="110" width="260" height="110" rx="8" fill="#071a2d"/>
+<path d="M170 190 L215 165 L250 178 L300 140 L355 155 L385 125" fill="none" stroke="#38a5ff" stroke-width="6"/>
+<circle cx="385" cy="125" r="7" fill="#21d19a"/>
+<rect x="235" y="0" width="80" height="80" rx="8" fill="#f0b52f"/>
+<path d="M275 80V310" stroke="#d7e0e8" stroke-width="34"/>
+<path d="M275 310L240 390L275 470L310 390Z" fill="url(#steel)"/>
+<path d="M180 470H370" stroke="#a8b5c3" stroke-width="20"/>
+<path d="M275 470L220 515M275 470L330 515" stroke="#a8b5c3" stroke-width="12"/>
+</g>
+<g transform="translate(100,90)" fill="#fff"><text font-family="Arial" font-size="56" font-weight="700">STATISTICAL PROCESS CONTROL</text><text y="75" font-family="Arial" font-size="25" fill="#9ed1ff">Manufacturing quality • variation • continuous improvement</text></g>
+</svg>

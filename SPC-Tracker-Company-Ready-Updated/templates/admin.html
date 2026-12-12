@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}User Management — SPC Tracker{% endblock %}
+{% block heading %}User Management{% endblock %}
+{% block subheading %}Create accounts, manage access and control who can use SPC Tracker.{% endblock %}
+
+{% block content %}
+<!-- Summary cards -->
+<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+  <div class="card kpi">
+    <div class="kpi-label">TOTAL USERS</div>
+    <div class="kpi-value">{{ users|length }}</div>
+    <div class="kpi-sub">Registered accounts</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">ACTIVE</div>
+    <div class="kpi-value good">{{ users|selectattr('active','equalto',true)|list|length }}</div>
+    <div class="kpi-sub">Can log in</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">INACTIVE</div>
+    <div class="kpi-value {{ 'warn' if users|selectattr('active','equalto',false)|list|length > 0 else '' }}">
+      {{ users|selectattr('active','equalto',false)|list|length }}
+    </div>
+    <div class="kpi-sub">Login blocked</div>
+  </div>
+</div>
+
+<!-- User table -->
+<div class="card panel">
+  <div class="toolbar">
+    <h3>👤 Registered Users</h3>
+    <button class="btn btn-primary"
+            onclick="document.getElementById('create-user').scrollIntoView({behavior:'smooth'})">
+      ＋ Create User
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th><th>Name</th><th>Email</th><th>Role</th>
+          <th>Status</th><th>Created</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td><b>{{ u.name }}</b></td>
+          <td>{{ u.email }}</td>
+          <td>
+            <span class="role-badge {{ 'admin' if u.role == 'admin' else 'quality' }}">
+              {{ u.role|replace('_',' ')|title }}
+            </span>
+          </td>
+          <td>
+            <span class="pill {{ 'good' if u.active else 'bad' }}">
+              {{ 'Active' if u.active else 'Inactive' }}
+            </span>
+          </td>
+          <td>{{ u.created_at[:10] if u.created_at else '—' }}</td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <!-- Toggle active -->
+              <form method="post" style="display:inline">
+                <input type="hidden" name="_action" value="toggle_active">
+                <input type="hidden" name="user_id" value="{{ u.id }}">
+                <button class="btn btn-light"
+                        {% if u.id == current_user.id %}disabled title="Cannot change own account"{% endif %}>
+                  {{ 'Deactivate' if u.active else 'Activate' }}
+                </button>
+              </form>
+              <!-- Delete -->
+              <form method="post" style="display:inline"
+                    onsubmit="return confirm('Delete user {{ u.name }}? This cannot be undone.')">
+                <input type="hidden" name="_action" value="delete_user">
+                <input type="hidden" name="user_id" value="{{ u.id }}">
+                <button class="btn btn-danger"
+                        {% if u.id == current_user.id %}disabled title="Cannot delete own account"{% endif %}>
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="muted" style="text-align:center;padding:24px">No users found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Create user form -->
+<div id="create-user" class="card panel" style="margin-top:16px">
+  <h3>＋ Create New User Account</h3>
+  <p class="muted" style="font-size:12px;margin-bottom:14px">
+    Quality Engineer accounts can view all data and enter measurements.
+    Admin accounts can also manage users.
+    Only authorised people should be given accounts.
+  </p>
+
+  <form method="post">
+    <input type="hidden" name="_action" value="create_user">
+    <div class="form-grid">
+      <div class="field">
+        <label>Full Name <span style="color:red">*</span></label>
+        <input class="input" name="name" placeholder="Rahul Sharma" required>
+      </div>
+      <div class="field">
+        <label>Email Address <span style="color:red">*</span></label>
+        <input class="input" type="email" name="email"
+               placeholder="rahul@company.com" required>
+      </div>
+      <div class="field">
+        <label>Password <span style="color:red">*</span> <span class="muted">(min 6 chars)</span></label>
+        <input class="input" type="password" name="password"
+               placeholder="••••••••" required minlength="6">
+      </div>
+      <div class="field">
+        <label>Role</label>
+        <select class="select" name="role">
+          <option value="quality_engineer">Quality Engineer</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary">Create Account</button>
+    </div>
+  </form>
+</div>
+
+<div class="card panel" style="margin-top:14px;border-left:4px solid var(--blue);background:#f0f7ff">
+  <b style="color:#0e5fa8">🔒 Access Control Notes</b>
+  <ul style="font-size:12px;color:#1e40af;margin:8px 0 0 16px;line-height:1.8">
+    <li>Only users you create here can log in — there is no self-registration.</li>
+    <li>Deactivating an account immediately blocks login without deleting data.</li>
+    <li>Deleted users cannot be recovered. Deactivate instead if unsure.</li>
+    <li>The admin account cannot deactivate or delete itself.</li>
+    <li>Passwords can be reset via the <a href="{{ url_for('forgot_password') }}" style="color:var(--blue)">Forgot Password</a> page.</li>
+  </ul>
+</div>
+{% endblock %}

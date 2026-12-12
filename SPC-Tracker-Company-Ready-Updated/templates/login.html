@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — SPC Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="{{ url_for('static',filename='logo.svg') }}" alt="SPC Tracker">
+      <h1>SPC Tracker</h1>
+      <p>Production Quality Monitoring</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+      <div class="field">
+        <label>Email Address</label>
+        <input class="input" type="email" name="email" placeholder="admin@spctracker.local"
+               required autocomplete="email">
+      </div>
+      <br>
+      <div class="field">
+        <label>Password</label>
+        <input class="input" type="password" name="password" placeholder="••••••••"
+               required autocomplete="current-password">
+      </div>
+      <br>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px">
+        Sign In
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+    </div>
+
+    <div style="margin-top:18px;padding:12px;background:#f8fafc;border-radius:9px;font-size:11px;color:#667085;text-align:center">
+      Default admin: <b>admin@spctracker.local</b> / <b>Admin@123</b>
+    </div>
+  </div>
+</div>
+</body>
+</html>

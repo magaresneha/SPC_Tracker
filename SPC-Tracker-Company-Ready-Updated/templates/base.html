@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}SPC Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Mobile sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">✕ Close</button>
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <img class="brand-logo" src="{{ url_for('static',filename='logo.svg') }}" alt="SPC">
+      <div><strong>SPC Tracker</strong><small>Quality v{{ app_version }}</small></div>
+    </a>
+
+    <div class="nav-title">Monitor</div>
+    <nav class="nav">
+      <a class="{{ 'active' if request.endpoint=='dashboard' else '' }}" href="{{ url_for('dashboard') }}">
+        <span class="nav-icon">▦</span><span>Dashboard</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint=='machines' else '' }}" href="{{ url_for('machines') }}">
+        <span class="nav-icon">⚙</span><span>Machines</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint=='products' else '' }}" href="{{ url_for('products') }}">
+        <span class="nav-icon">◈</span><span>Products</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint=='measurements' else '' }}" href="{{ url_for('measurements') }}">
+        <span class="nav-icon">⌁</span><span>Measurements</span>
+      </a>
+    </nav>
+
+    <div class="nav-title">Quality</div>
+    <nav class="nav">
+      <a class="{{ 'active' if request.endpoint=='analysis' else '' }}" href="{{ url_for('analysis') }}">
+        <span class="nav-icon">📈</span><span>SPC Analysis</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint=='defects' else '' }}" href="{{ url_for('defects') }}">
+        <span class="nav-icon">⚠</span><span>Defects</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint=='actions' else '' }}" href="{{ url_for('actions') }}">
+        <span class="nav-icon">✓</span><span>Corrective Actions</span>
+      </a>
+      <a href="{{ url_for('report_pdf') }}">
+        <span class="nav-icon">▤</span><span>PDF Report</span>
+      </a>
+    </nav>
+
+    {% if current_user and current_user.role == 'admin' %}
+    <div class="nav-title">Admin</div>
+    <nav class="nav">
+      <a class="{{ 'active' if request.endpoint=='admin' else '' }}" href="{{ url_for('admin') }}">
+        <span class="nav-icon">👤</span><span>User Management</span>
+      </a>
+    </nav>
+    {% endif %}
+
+    <div class="sidebar-foot">
+      <b>Manufacturing Quality</b><br>
+      <span style="color:#8fc6ff">SPC Tracker v{{ app_version }}</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger" onclick="openSidebar()" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect y="3"  width="22" height="2.5" rx="1.25" fill="currentColor"/>
+            <rect y="10" width="22" height="2.5" rx="1.25" fill="currentColor"/>
+            <rect y="17" width="22" height="2.5" rx="1.25" fill="currentColor"/>
+          </svg>
+        </button>
+        <h1>{% block heading %}Quality Command Center{% endblock %}</h1>
+        <p>{% block subheading %}Monitor. Analyze. Improve.{% endblock %}</p>
+      </div>
+      <div class="topbar-right">
+        {% if current_user %}
+        <div class="user">
+          <div class="avatar">{{ current_user.name[:1]|upper }}</div>
+          <div class="user-info">
+            <b>{{ current_user.name }}</b>
+            <small>{{ current_user.role|replace('_',' ')|title }}</small>
+          </div>
+        </div>
+        <a class="btn btn-light" href="{{ url_for('logout') }}">Logout</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <div class="footer">SPC Tracker v{{ app_version }} • Statistical Process Control • Production Quality</div>
+  </main>
+</div>
+
+<script>
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>

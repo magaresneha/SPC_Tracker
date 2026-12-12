@@ -1,0 +1,12 @@
+[
+  {
+    "part_number": "4111",
+    "name": "Outer Cover",
+    "characteristic": "Finish Bore Diameter",
+    "unit": "mm",
+    "target": "18.90",
+    "lsl": "TBD",
+    "usl": "TBD",
+    "notes": "PENDING: obtain approved LSL/USL from engineering drawing"
+  }
+]

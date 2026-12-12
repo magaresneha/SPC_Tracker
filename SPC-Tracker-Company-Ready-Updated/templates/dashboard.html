@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SPC Tracker{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h2>SPC TRACKER</h2>
+  <p>Manufacturing quality intelligence for process stability, variation analysis and corrective action.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">● Live Data</span>
+    <span class="hero-badge">I-MR Control Charts</span>
+    <span class="hero-badge">Cp / Cpk</span>
+    <span class="hero-badge">Outer Cover 4111</span>
+  </div>
+</section>
+
+<!-- KPIs -->
+<div class="kpis">
+  <div class="card kpi">
+    <div class="kpi-label">TOTAL MEASUREMENTS</div>
+    <div class="kpi-value">{{ "{:,}".format(total) }}</div>
+    <div class="kpi-sub good">Production data captured</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">DEFECT RECORDS</div>
+    <div class="kpi-value">{{ defect_count }}</div>
+    <div class="kpi-sub {{ 'bad' if defect_rate > 5 else 'warn' }}">{{ defect_rate }}% ratio</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">IN-CONTROL MACHINES</div>
+    <div class="kpi-value good">{{ in_control }} / {{ machines|length }}</div>
+    <div class="kpi-sub">Based on I-MR</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">OUT-OF-CONTROL</div>
+    <div class="kpi-value {{ 'bad' if (machines|length - in_control) > 0 else 'good' }}">
+      {{ machines|length - in_control }}
+    </div>
+    <div class="kpi-sub">Needs review</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">AVERAGE CPK</div>
+    <div class="kpi-value {{ 'good' if avg_cpk and avg_cpk >= 1.33 else ('warn' if avg_cpk else '') }}">
+      {{ "%.2f"|format(avg_cpk) if avg_cpk is not none else "—" }}
+    </div>
+    <div class="kpi-sub">
+      {% if avg_cpk is none %}Spec limits pending{% else %}Process capability{% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Chart + Capability + Pareto -->
+<div class="grid3">
+  <div class="card panel" style="grid-column:span 2">
+    <div class="toolbar">
+      <h3>📈 I-MR Control Chart — {{ selected.machine.code if selected else 'No Data' }}</h3>
+      <a class="btn btn-light" href="{{ url_for('analysis') }}">Full Analysis →</a>
+    </div>
+    {% if selected and selected_values %}
+      <div class="chart-box"><canvas id="controlChart"></canvas></div>
+      {% if selected.analysis.get('insufficient') %}
+        <p class="muted" style="font-size:11px;margin-top:6px">
+          ⚠ Fewer than {{ MIN_POINTS }} measurements — limits are indicative only.
+        </p>
+      {% endif %}
+    {% else %}
+      <div class="empty">No measurements yet. <a href="{{ url_for('measurements') }}">Add one</a>.</div>
+    {% endif %}
+  </div>
+
+  <div class="card panel">
+    <h3>🎯 Process Capability</h3>
+    {% if selected %}
+      {% set a = selected.analysis %}
+      <div class="info-row"><b>Mean</b><span>{{ "%.4f"|format(a.mean) }}</span></div>
+      <div class="info-row"><b>Std Dev</b><span>{{ "%.4f"|format(a.std) }}</span></div>
+      <div class="info-row"><b>n</b><span>{{ a.n }}</span></div>
+      {% if a.get('spec_known') %}
+        <div class="info-row"><b>Cp</b>
+          <span class="{{ 'good' if a.cp and a.cp >= 1.33 else 'warn' }}">
+            {{ "%.3f"|format(a.cp) if a.cp is not none else "—" }}
+          </span>
+        </div>
+        <div class="info-row"><b>Cpk</b>
+          <span class="{{ 'good' if a.cpk and a.cpk >= 1.33 else 'warn' }}">
+            {{ "%.3f"|format(a.cpk) if a.cpk is not none else "—" }}
+          </span>
+        </div>
+        <div class="info-row"><b>In-spec</b><span class="good">{{ a.in_spec_pct }}%</span></div>
+      {% else %}
+        <div class="info-row"><b>Cp / Cpk</b><span class="muted">Spec limits pending</span></div>
+      {% endif %}
+      <div style="text-align:center;margin-top:14px">
+        {% if a.get('insufficient') %}
+          <span class="pill warn">INSUFFICIENT DATA</span>
+        {% elif not a.get('out_control') %}
+          <span class="pill good">IN CONTROL</span>
+        {% else %}
+          <span class="pill bad">OUT OF CONTROL</span>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="empty">No data.</div>
+    {% endif %}
+  </div>
+
+  <div class="card panel">
+    <h3>📊 Defect Pareto</h3>
+    {% if defect_counts %}
+      <div class="chart-box"><canvas id="paretoChart"></canvas></div>
+    {% else %}
+      <div class="empty">No defect records.</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Bottom row -->
+<div class="bottom3">
+  <div class="card panel">
+    <h3>🏭 Machine Status</h3>
+    {% for item in analyses %}
+      <div class="machine-row">
+        <div>
+          <b>{{ item.machine.code }}</b><br>
+          <small class="muted">{{ item.machine.name }}</small>
+        </div>
+        <span class="pill {{ 'good' if item.machine.status=='Running' else ('bad' if item.machine.status=='Maintenance' else 'warn') }}">
+          {{ item.machine.status|upper }}
+        </span>
+      </div>
+    {% else %}
+      <div class="empty">No machines.</div>
+    {% endfor %}
+  </div>
+
+  <div class="card panel">
+    <div class="toolbar">
+      <h3>🧪 Recent Measurements</h3>
+      <a href="{{ url_for('measurements') }}" class="btn btn-light">View All</a>
+    </div>
+    {% if recent_rows %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Time</th><th>Machine</th><th>Part</th><th>Value</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for row in recent_rows %}
+              <tr>
+                <td>{{ row.timestamp }}</td>
+                <td>{{ row.machine_code }}</td>
+                <td>{{ row.part_number }}</td>
+                <td><b>{{ row.value }}</b> {{ row.unit }}</td>
+                <td>
+                  <span class="pill
+                    {% if row.spec_status == 'Within Spec' %}good
+                    {% elif row.spec_status == 'Out of Spec' %}bad
+                    {% else %}warn{% endif %}">
+                    {{ row.spec_status }}
+                  </span>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">No measurements yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="card panel">
+    <h3>🚨 Quality Alerts</h3>
+    {% if alerts %}
+      {% for typ, msg in alerts %}
+        <div class="alert-row">
+          <span class="{{ typ }}" style="font-size:12px"><b>{{ msg }}</b></span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty" style="padding:18px">✅ No active alerts.</div>
+    {% endif %}
+    <div style="margin-top:12px">
+      <a class="btn btn-light" href="{{ url_for('actions') }}">Review Actions</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const vals = {{ selected_values|tojson }};
+  const a    = {{ selected.analysis|tojson if selected else '{}' }};
+
+  if (vals.length && Object.keys(a).length) {
+    const labels = vals.map((_,i) => i+1);
+    const mkLine = (yVal, color, dash, lbl) => ({
+      label: lbl, data: labels.map(() => yVal),
+      borderColor: color, borderDash: dash, pointRadius: 0, borderWidth: 1.5
+    });
+    const ocSet = new Set(a.out_control || []);
+    new Chart(document.getElementById('controlChart'), {
+      type: 'line',
+      data: { labels, datasets: [
+        { label:'Measurement', data: vals, borderColor:'#1677ff',
+          backgroundColor:'rgba(22,119,255,0.07)',
+          pointBackgroundColor: vals.map((_,i) => ocSet.has(i+1) ? '#f04438':'#1677ff'),
+          pointRadius: vals.map((_,i) => ocSet.has(i+1) ? 6 : 3),
+          tension: 0.2, fill: false },
+        mkLine(a.ucl,'#7a5af8',[6,4],'UCL'),
+        mkLine(a.mean,'#12b76a',[4,4],'CL'),
+        mkLine(a.lcl,'#7a5af8',[6,4],'LCL'),
+        ...(a.spec_known ? [mkLine(a.usl,'#f04438',[5,3],'USL'), mkLine(a.lsl,'#f04438',[5,3],'LSL')] : [])
+      ]},
+      options: { responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12 }}},
+        scales:{ y:{ title:{ display:true, text:'Measured Value'}}}}
+    });
+  }
+
+  const dc = {{ defect_counts|tojson }};
+  if (dc.length) {
+    new Chart(document.getElementById('paretoChart'), {
+      type:'bar',
+      data:{ labels: dc.map(x=>x[0]), datasets:[{
+        label:'Defects', data: dc.map(x=>x[1]),
+        backgroundColor:['#1677ff','#12b76a','#f79009','#f04438','#7a5af8','#98a2b3'],
+        borderRadius:6 }]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ display:false }}, scales:{ y:{ beginAtZero:true }}}
+    });
+  }
+})();
+</script>
+{% endblock %}

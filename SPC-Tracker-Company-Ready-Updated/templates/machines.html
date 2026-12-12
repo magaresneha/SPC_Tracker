@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Machines — SPC Tracker{% endblock %}
+{% block heading %}Machine Management{% endblock %}
+{% block subheading %}Add, edit and deactivate machines. Measurement history is always preserved.{% endblock %}
+
+{% block content %}
+<div class="card panel">
+  <div class="toolbar">
+    <div>
+      <h3>🏭 Production Machines</h3>
+      <span class="muted" style="font-size:12px">Deactivate a machine to block new entries while keeping history.</span>
+    </div>
+    <button class="btn btn-primary"
+            onclick="document.getElementById('add-machine').scrollIntoView({behavior:'smooth'})">
+      ＋ Add Machine
+    </button>
+  </div>
+
+  {% if machines %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Code</th><th>Name</th><th>Department</th><th>Status</th><th>Measurements</th><th>Notes</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for m in machines %}
+        <tr>
+          <td><b>{{ m.code }}</b></td>
+          <td>{{ m.name }}</td>
+          <td>{{ m.department }}</td>
+          <td>
+            <span class="pill
+              {% if m.status=='Running' %}good
+              {% elif m.status=='Maintenance' %}bad
+              {% elif m.status=='Deactivated' %}warn
+              {% else %}warn{% endif %}">
+              {{ m.status|upper }}
+            </span>
+          </td>
+          <td>{{ mach_counts.get(m.code, 0) }}</td>
+          <td><small class="muted">{{ m.notes or '—' }}</small></td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-light" onclick="toggleEdit('{{ m.code }}')">Edit</button>
+              <form method="post" style="display:inline"
+                    onsubmit="return confirm('Deactivate {{ m.code }}? Measurements are preserved.')">
+                <input type="hidden" name="_action" value="deactivate">
+                <input type="hidden" name="code" value="{{ m.code }}">
+                <button class="btn btn-light"
+                        {% if m.status=='Deactivated' %}disabled{% endif %}>Deactivate</button>
+              </form>
+              <form method="post" style="display:inline"
+                    onsubmit="return confirm('Delete {{ m.code }}? Only allowed if no measurements exist.')">
+                <input type="hidden" name="_action" value="delete">
+                <input type="hidden" name="code" value="{{ m.code }}">
+                <button class="btn btn-danger"
+                        {% if mach_counts.get(m.code,0) > 0 %}
+                          disabled title="{{ mach_counts.get(m.code,0) }} measurements — deactivate instead"
+                        {% endif %}>Delete</button>
+              </form>
+            </div>
+            <!-- Inline edit -->
+            <div id="edit-{{ m.code }}" style="display:none;margin-top:10px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px">
+              <form method="post">
+                <input type="hidden" name="_action" value="edit">
+                <input type="hidden" name="code" value="{{ m.code }}">
+                <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr">
+                  <div class="field">
+                    <label>Name</label>
+                    <input class="input" name="name" value="{{ m.name }}" required>
+                  </div>
+                  <div class="field">
+                    <label>Department</label>
+                    <input class="input" name="department" value="{{ m.department }}">
+                  </div>
+                  <div class="field">
+                    <label>Status</label>
+                    <select class="select" name="status">
+                      {% for s in ['Running','Idle','Maintenance','Deactivated'] %}
+                        <option {{ 'selected' if m.status==s }}>{{ s }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label>Notes</label>
+                    <input class="input" name="notes" value="{{ m.notes or '' }}">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary">Save</button>
+                  <button type="button" class="btn btn-light" onclick="toggleEdit('{{ m.code }}')">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty">No machines configured. Add one below.</div>
+  {% endif %}
+</div>
+
+<div id="add-machine" class="card panel" style="margin-top:14px">
+  <h3>＋ Add New Machine</h3>
+  <form method="post">
+    <input type="hidden" name="_action" value="add">
+    <div class="form-grid">
+      <div class="field">
+        <label>Machine Code <span class="muted">(unique, e.g. VMC-02)</span></label>
+        <input class="input" name="code" placeholder="VMC-02" required>
+      </div>
+      <div class="field">
+        <label>Machine Name</label>
+        <input class="input" name="name" placeholder="Vertical Machining Center 2" required>
+      </div>
+      <div class="field">
+        <label>Department</label>
+        <input class="input" name="department" value="Production">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select class="select" name="status">
+          <option>Running</option><option>Idle</option><option>Maintenance</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Notes <span class="muted">(optional)</span></label>
+        <input class="input" name="notes" placeholder="Location, assigned operator, etc.">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary">Save Machine</button>
+    </div>
+  </form>
+</div>
+
+<script>
+function toggleEdit(code) {
+  const el = document.getElementById('edit-' + code);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+</script>
+{% endblock %}

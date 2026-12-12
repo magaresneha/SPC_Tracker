@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}SPC Analysis — SPC Tracker{% endblock %}
+{% block heading %}SPC Analysis{% endblock %}
+{% block subheading %}I-MR control charts, process statistics, capability and distribution.{% endblock %}
+
+{% block content %}
+<div class="card panel">
+  <form class="filters" method="get" style="flex-wrap:wrap;gap:8px">
+    <select class="select" name="machine_code">
+      <option value="">All Machines</option>
+      {% for m in machines %}
+        <option value="{{ m.code }}" {{ 'selected' if mc_filter==m.code }}>{{ m.code }} — {{ m.name }}</option>
+      {% endfor %}
+    </select>
+    <select class="select" name="part_number">
+      <option value="">All Products</option>
+      {% for p in products %}
+        <option value="{{ p.part_number }}" {{ 'selected' if pn_filter==p.part_number }}>
+          {{ p.part_number }} — {{ p.name }}
+        </option>
+      {% endfor %}
+    </select>
+    <select class="select" name="vmc_setup">
+      <option value="">All Setups</option>
+      {% for s in unique_setups %}
+        <option {{ 'selected' if setup_filter==s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <select class="select" name="operation">
+      <option value="">All Operations</option>
+      {% for o in unique_ops %}
+        <option {{ 'selected' if op_filter==o }}>{{ o }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">Run Analysis</button>
+    <a class="btn btn-light" href="{{ url_for('report_pdf', machine_code=mc_filter, part_number=pn_filter) }}">⇩ PDF</a>
+  </form>
+</div>
+
+{% if analysis %}{% set a = analysis %}
+
+  {% if a.insufficient %}
+  <div class="warn-banner" style="margin-top:14px">
+    <b>⚠ Insufficient data</b>
+    <p>Only {{ a.n }} measurement(s) — at least {{ MIN_POINTS }} needed for reliable control limits. Chart shown for reference only.</p>
+  </div>
+  {% endif %}
+
+  {% if not a.spec_known %}
+  <div class="warn-banner" style="margin-top:14px">
+    <b>⚠ Specification limits not confirmed</b>
+    <p>LSL/USL are TBD for this product. Cp, Cpk and spec compliance cannot be calculated.
+       Set confirmed limits in <a href="{{ url_for('products') }}">Products</a> using an approved drawing.</p>
+  </div>
+  {% endif %}
+
+  <!-- Stats -->
+  <div class="stat-grid" style="margin-top:14px">
+    <div class="card stat"><span class="muted">n</span><br><b>{{ a.n }}</b></div>
+    <div class="card stat"><span class="muted">Mean</span><br><b>{{ "%.5f"|format(a.mean) }}</b></div>
+    <div class="card stat"><span class="muted">Std Dev</span><br><b>{{ "%.5f"|format(a.std) }}</b></div>
+    <div class="card stat"><span class="muted">Median</span><br><b>{{ "%.5f"|format(a.median) }}</b></div>
+    <div class="card stat"><span class="muted">Min</span><br><b>{{ "%.5f"|format(a.vmin) }}</b></div>
+    <div class="card stat"><span class="muted">Max</span><br><b>{{ "%.5f"|format(a.vmax) }}</b></div>
+    <div class="card stat"><span class="muted">Range</span><br><b>{{ "%.5f"|format(a.vrange) }}</b></div>
+    <div class="card stat"><span class="muted">MR-bar</span><br><b>{{ "%.5f"|format(a.mr_bar) }}</b></div>
+    <div class="card stat"><span class="muted">σ (MR/d₂)</span><br><b>{{ "%.5f"|format(a.sigma) }}</b></div>
+    <div class="card stat"><span class="muted">UCL</span><br><b>{{ "%.5f"|format(a.ucl) }}</b></div>
+    <div class="card stat"><span class="muted">LCL</span><br><b>{{ "%.5f"|format(a.lcl) }}</b></div>
+    <div class="card stat">
+      <span class="muted">Status</span><br>
+      {% if a.insufficient %}<b class="warn">INSUF. DATA</b>
+      {% elif a.out_control %}<b class="bad">OUT OF CTRL ({{ a.out_control|length }})</b>
+      {% else %}<b class="good">IN CONTROL</b>{% endif %}
+    </div>
+  </div>
+
+  {% if a.spec_known %}
+  <div class="stat-grid" style="margin-top:10px">
+    <div class="card stat"><span class="muted">LSL</span><br><b>{{ a.lsl }}</b></div>
+    <div class="card stat"><span class="muted">USL</span><br><b>{{ a.usl }}</b></div>
+    <div class="card stat">
+      <span class="muted">Cp</span><br>
+      <b class="{{ 'good' if a.cp and a.cp >= 1.33 else 'warn' }}">
+        {{ "%.4f"|format(a.cp) if a.cp is not none else "—" }}
+      </b>
+    </div>
+    <div class="card stat">
+      <span class="muted">Cpk</span><br>
+      <b class="{{ 'good' if a.cpk and a.cpk >= 1.33 else 'warn' }}">
+        {{ "%.4f"|format(a.cpk) if a.cpk is not none else "—" }}
+      </b>
+    </div>
+    <div class="card stat">
+      <span class="muted">Out of Spec</span><br>
+      <b class="{{ 'bad' if a.out_spec else 'good' }}">{{ a.out_spec|length }}</b>
+    </div>
+    <div class="card stat">
+      <span class="muted">In-Spec %</span><br>
+      <b class="{{ 'good' if a.in_spec_pct==100 else 'warn' }}">{{ a.in_spec_pct }}%</b>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- I Chart -->
+  <div class="card panel" style="margin-top:14px">
+    <div class="toolbar">
+      <h3>📈 Individuals (I) Chart{% if product %} — {{ product.name }} ({{ product.part_number }}){% endif %}</h3>
+      <span class="pill {{ 'warn' if a.insufficient else ('good' if not a.out_control else 'bad') }}">
+        {% if a.insufficient %}INSUFFICIENT{% elif not a.out_control %}IN CONTROL{% else %}OUT OF CONTROL{% endif %}
+      </span>
+    </div>
+    <div style="height:340px"><canvas id="iChart"></canvas></div>
+    {% if a.out_control %}
+      <p class="muted" style="font-size:12px;margin-top:6px">
+        ⚠ Out-of-control positions: <b class="bad">{{ a.out_control|join(', ') }}</b>
+      </p>
+    {% endif %}
+    {% if a.we2_violations %}
+      <p class="muted" style="font-size:12px">
+        WE Rule 2 (2 of 3 beyond ±2σ) at: <b class="warn">{{ a.we2_violations|join(', ') }}</b>
+      </p>
+    {% endif %}
+  </div>
+
+  <!-- MR Chart -->
+  <div class="card panel" style="margin-top:14px">
+    <h3>📉 Moving Range (MR) Chart</h3>
+    <div style="height:200px"><canvas id="mrChart"></canvas></div>
+  </div>
+
+  <!-- Histogram -->
+  <div class="card panel" style="margin-top:14px">
+    <h3>📊 Frequency Distribution</h3>
+    <div style="height:240px"><canvas id="histChart"></canvas></div>
+  </div>
+
+  {% if a.spec_known and a.out_spec %}
+  <div class="card panel" style="margin-top:14px;border-left:4px solid var(--bad);background:#fff5f5">
+    <b style="color:#b42318">🚨 Out-of-Specification Measurements</b>
+    <p style="font-size:13px;margin:6px 0 0;color:#912018">
+      {{ a.out_spec|length }} measurement(s) at position(s):
+      <b>{{ a.out_spec|join(', ') }}</b><br>
+      Review raw data, check the machine and raise a corrective action if required.
+    </p>
+  </div>
+  {% endif %}
+
+{% else %}
+  <div class="card panel" style="margin-top:14px">
+    <div class="empty" style="padding:48px">
+      No measurements found for the selected filter.<br>
+      <a href="{{ url_for('measurements') }}">Add measurements</a> or adjust the filter above.
+    </div>
+  </div>
+{% endif %}
+
+<script>
+(function(){
+  const vals = {{ values|tojson }};
+  const a    = {{ analysis|tojson if analysis else 'null' }};
+  const prod = {{ product|tojson if product else 'null' }};
+  if (!vals.length || !a) return;
+
+  const labels = vals.map((_,i) => i+1);
+  const unit   = prod ? (prod.unit || 'mm') : 'mm';
+
+  function mkLine(yVal, color, dash, lbl) {
+    return { label:lbl, data:labels.map(()=>yVal), borderColor:color,
+             borderDash:dash, pointRadius:0, borderWidth:1.5 };
+  }
+
+  const ocSet = new Set(a.out_control || []);
+  const ptColors = vals.map((_,i) => ocSet.has(i+1) ? '#f04438' : '#1677ff');
+  const ptRadius = vals.map((_,i) => ocSet.has(i+1) ? 6 : 3);
+
+  new Chart(document.getElementById('iChart'), {
+    type:'line',
+    data:{ labels, datasets:[
+      { label:'Measurement', data:vals, borderColor:'#1677ff',
+        backgroundColor:'rgba(22,119,255,0.06)',
+        pointBackgroundColor:ptColors, pointRadius:ptRadius,
+        pointHoverRadius:7, tension:0.2, fill:false },
+      mkLine(a.ucl,'#7a5af8',[6,4],'UCL (+3σ)'),
+      mkLine(a.mean,'#12b76a',[4,4],'CL (Mean)'),
+      mkLine(a.lcl,'#7a5af8',[6,4],'LCL (−3σ)'),
+      ...(a.spec_known ? [mkLine(a.usl,'#f04438',[4,3],'USL'), mkLine(a.lsl,'#f04438',[4,3],'LSL')] : [])
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12 }}},
+      scales:{ y:{ title:{ display:true, text:'Value ('+unit+')' }},
+               x:{ title:{ display:true, text:'Sample sequence'}}}}
+  });
+
+  // MR chart
+  const mrVals = a.mr_values || [];
+  const mrLabels = mrVals.map((_,i) => i+2);
+  new Chart(document.getElementById('mrChart'), {
+    type:'line',
+    data:{ labels:mrLabels, datasets:[
+      { label:'Moving Range', data:mrVals, borderColor:'#f79009',
+        backgroundColor:'rgba(247,144,9,0.06)', pointRadius:2.5, tension:0.2, fill:false },
+      { label:'UCL_MR', data:mrLabels.map(()=>a.ucl_mr), borderColor:'#7a5af8', borderDash:[6,4], pointRadius:0, borderWidth:1.5 },
+      { label:'MR-bar', data:mrLabels.map(()=>a.mr_bar), borderColor:'#12b76a', borderDash:[4,4], pointRadius:0, borderWidth:1.5 }
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12 }}},
+      scales:{ y:{ beginAtZero:true, title:{ display:true, text:'Moving Range'}}}}
+  });
+
+  // Histogram
+  const bins = Math.min(20, Math.max(5, Math.ceil(Math.sqrt(vals.length))));
+  const vMin = Math.min(...vals), vMax = Math.max(...vals);
+  const step = (vMax - vMin) / bins || 1;
+  const counts = new Array(bins).fill(0);
+  const histLabels = [];
+  for (let i = 0; i < bins; i++) histLabels.push((vMin + i*step).toFixed(4));
+  vals.forEach(v => {
+    let idx = Math.floor((v - vMin) / step);
+    idx = Math.min(Math.max(idx, 0), bins-1);
+    counts[idx]++;
+  });
+  new Chart(document.getElementById('histChart'), {
+    type:'bar',
+    data:{ labels:histLabels, datasets:[{
+      label:'Frequency', data:counts, backgroundColor:'#4d8ff7', borderRadius:3
+    }]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false }},
+      scales:{ x:{ title:{ display:true, text:'Value ('+unit+')'}},
+               y:{ beginAtZero:true, title:{ display:true, text:'Count'}}}}
+  });
+})();
+</script>
+{% endblock %}

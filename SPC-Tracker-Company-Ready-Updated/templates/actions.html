@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Corrective Actions — SPC Tracker{% endblock %}
+{% block heading %}Corrective Action Center{% endblock %}
+{% block subheading %}Track investigation, ownership, deadlines and closure.{% endblock %}
+
+{% block content %}
+<!-- Summary -->
+<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">
+  {% set open_n   = actions|selectattr('status','equalto','Open')|list|length %}
+  {% set inprog_n = actions|selectattr('status','equalto','In Progress')|list|length %}
+  {% set done_n   = actions|selectattr('status','equalto','Completed')|list|length %}
+  <div class="card kpi">
+    <div class="kpi-label">OPEN</div>
+    <div class="kpi-value {{ 'bad' if open_n > 0 else '' }}">{{ open_n }}</div>
+    <div class="kpi-sub">Awaiting start</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">IN PROGRESS</div>
+    <div class="kpi-value warn">{{ inprog_n }}</div>
+    <div class="kpi-sub">Under investigation</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">COMPLETED</div>
+    <div class="kpi-value good">{{ done_n }}</div>
+    <div class="kpi-sub">Closed out</div>
+  </div>
+</div>
+
+<div class="card panel">
+  <div class="toolbar">
+    <h3>✅ Action Register</h3>
+    <button class="btn btn-primary"
+            onclick="document.getElementById('add-action').scrollIntoView({behavior:'smooth'})">
+      ＋ New Action
+    </button>
+  </div>
+
+  {% if actions %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>Problem</th><th>Root Cause</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th><th>Del</th></tr>
+      </thead>
+      <tbody>
+        {% for a in actions %}
+          <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.problem }}</td>
+            <td>{{ a.root_cause or '—' }}</td>
+            <td>{{ a.action }}</td>
+            <td>{{ a.owner or '—' }}</td>
+            <td>{{ a.due_date or '—' }}</td>
+            <td>
+              <form method="post">
+                <input type="hidden" name="_action" value="update_status">
+                <input type="hidden" name="action_id" value="{{ a.id }}">
+                <select class="select" name="status" onchange="this.form.submit()"
+                        style="font-size:11px;padding:6px 8px;min-height:36px">
+                  {% for s in ['Open','In Progress','Completed'] %}
+                    <option {{ 'selected' if a.status==s }}>{{ s }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+            <td>
+              <form method="post" onsubmit="return confirm('Delete this action?')">
+                <input type="hidden" name="_action" value="delete">
+                <input type="hidden" name="action_id" value="{{ a.id }}">
+                <button class="btn btn-danger" style="padding:6px 10px">✕</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty">No corrective actions recorded.</div>
+  {% endif %}
+</div>
+
+<div id="add-action" class="card panel" style="margin-top:14px">
+  <h3>＋ New Corrective Action</h3>
+  <form method="post">
+    <input type="hidden" name="_action" value="add">
+    <div class="form-grid">
+      <div class="field">
+        <label>Related Defect <span class="muted">(optional)</span></label>
+        <select class="select" name="defect_id">
+          <option value="">No linked defect</option>
+          {% for d in defect_list %}
+            <option value="{{ d.id }}">{{ d.defect_type }} — {{ d.part_ref or d.part_number or '' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Owner</label>
+        <input class="input" name="owner" placeholder="Quality Team">
+      </div>
+      <div class="field full">
+        <label>Problem Description *</label>
+        <input class="input" name="problem" placeholder="Describe the quality problem" required>
+      </div>
+      <div class="field full">
+        <label>Root Cause</label>
+        <input class="input" name="root_cause" placeholder="Identified or suspected root cause">
+      </div>
+      <div class="field full">
+        <label>Corrective Action *</label>
+        <input class="input" name="action_text" placeholder="What will be done to resolve this?" required>
+      </div>
+      <div class="field">
+        <label>Due Date</label>
+        <input class="input" type="date" name="due_date">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select class="select" name="status">
+          <option>Open</option><option>In Progress</option><option>Completed</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Remarks</label>
+        <input class="input" name="remarks" placeholder="Additional notes">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary">Create Action</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

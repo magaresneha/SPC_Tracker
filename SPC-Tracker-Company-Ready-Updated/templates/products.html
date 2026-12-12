@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Products — SPC Tracker{% endblock %}
+{% block heading %}Products & Specifications{% endblock %}
+{% block subheading %}Configure quality characteristics. Set LSL/USL only from an approved engineering drawing.{% endblock %}
+
+{% block content %}
+<div class="warn-banner">
+  <b>⚠ Important: Specification Limits</b>
+  <p>Enter LSL and USL <b>only</b> from an approved engineering drawing or control plan.
+     Do not use tool dimensions or handwritten provisional values. Leave as <b>TBD</b> until confirmed.
+     Cp/Cpk will not be calculated until both limits are set.</p>
+</div>
+
+<div class="card panel">
+  <div class="toolbar">
+    <h3>📦 Product Specifications</h3>
+    <button class="btn btn-primary"
+            onclick="document.getElementById('add-product').scrollIntoView({behavior:'smooth'})">
+      ＋ Add Product
+    </button>
+  </div>
+
+  {% if products %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Part No.</th><th>Name</th><th>Characteristic</th><th>Unit</th><th>Target</th><th>LSL</th><th>USL</th><th>Notes</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td><b>{{ p.part_number }}</b></td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.characteristic }}</td>
+          <td>{{ p.unit }}</td>
+          <td>{{ p.target or '—' }}</td>
+          <td>{% if p.lsl in ('TBD','','None') or not p.lsl %}<span class="pill warn">TBD</span>{% else %}{{ p.lsl }}{% endif %}</td>
+          <td>{% if p.usl in ('TBD','','None') or not p.usl %}<span class="pill warn">TBD</span>{% else %}{{ p.usl }}{% endif %}</td>
+          <td><small class="muted">{{ p.notes[:50] if p.notes else '—' }}</small></td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-light" onclick="toggleEditProd('{{ p.part_number }}')">Edit</button>
+              <form method="post" style="display:inline"
+                    onsubmit="return confirm('Delete {{ p.part_number }}? Only if no measurements are linked.')">
+                <input type="hidden" name="_action" value="delete">
+                <input type="hidden" name="part_number" value="{{ p.part_number }}">
+                <button class="btn btn-danger">Delete</button>
+              </form>
+            </div>
+            <div id="edit-prod-{{ p.part_number }}" style="display:none;margin-top:10px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px">
+              <form method="post">
+                <input type="hidden" name="_action" value="edit">
+                <input type="hidden" name="part_number" value="{{ p.part_number }}">
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Product Name</label>
+                    <input class="input" name="name" value="{{ p.name }}" required>
+                  </div>
+                  <div class="field">
+                    <label>Characteristic</label>
+                    <input class="input" name="characteristic" value="{{ p.characteristic }}">
+                  </div>
+                  <div class="field">
+                    <label>Unit</label>
+                    <input class="input" name="unit" value="{{ p.unit }}">
+                  </div>
+                  <div class="field">
+                    <label>Target</label>
+                    <input class="input" name="target" value="{{ p.target or '' }}">
+                  </div>
+                  <div class="field">
+                    <label>LSL <span class="muted">(number or TBD)</span></label>
+                    <input class="input" name="lsl" value="{{ p.lsl or 'TBD' }}" placeholder="TBD">
+                  </div>
+                  <div class="field">
+                    <label>USL <span class="muted">(number or TBD)</span></label>
+                    <input class="input" name="usl" value="{{ p.usl or 'TBD' }}" placeholder="TBD">
+                  </div>
+                  <div class="field full">
+                    <label>Notes</label>
+                    <input class="input" name="notes" value="{{ p.notes or '' }}">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary">Save</button>
+                  <button type="button" class="btn btn-light" onclick="toggleEditProd('{{ p.part_number }}')">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty">No products configured. Add one below.</div>
+  {% endif %}
+</div>
+
+<div id="add-product" class="card panel" style="margin-top:14px">
+  <h3>＋ Add New Product</h3>
+  <form method="post">
+    <input type="hidden" name="_action" value="add">
+    <div class="form-grid">
+      <div class="field">
+        <label>Part Number <span class="muted">(unique)</span></label>
+        <input class="input" name="part_number" placeholder="4111" required>
+      </div>
+      <div class="field">
+        <label>Product Name</label>
+        <input class="input" name="name" placeholder="Outer Cover" required>
+      </div>
+      <div class="field">
+        <label>Quality Characteristic</label>
+        <input class="input" name="characteristic" placeholder="Finish Bore Diameter">
+      </div>
+      <div class="field">
+        <label>Unit</label>
+        <input class="input" name="unit" value="mm">
+      </div>
+      <div class="field">
+        <label>Target <span class="muted">(nominal, optional)</span></label>
+        <input class="input" name="target" placeholder="18.90">
+      </div>
+      <div class="field"></div>
+      <div class="field">
+        <label>LSL <span class="muted">(from approved drawing, or leave blank for TBD)</span></label>
+        <input class="input" name="lsl" placeholder="TBD">
+      </div>
+      <div class="field">
+        <label>USL <span class="muted">(from approved drawing, or leave blank for TBD)</span></label>
+        <input class="input" name="usl" placeholder="TBD">
+      </div>
+      <div class="field full">
+        <label>Notes</label>
+        <input class="input" name="notes" placeholder="Pending drawing confirmation, etc.">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary">Save Product</button>
+    </div>
+  </form>
+</div>
+
+<script>
+function toggleEditProd(pn) {
+  const el = document.getElementById('edit-prod-' + pn);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+</script>
+{% endblock %}

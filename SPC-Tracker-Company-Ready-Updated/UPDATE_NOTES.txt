@@ -1,0 +1,19 @@
+SPC TRACKER UPDATE - COMPANY DATA PREPARATION
+
+What changed:
+1. Added operation/setup tracking to measurements.
+2. Added database compatibility migration for operation and batch/lot fields.
+3. Excel measurement export includes operation/setup and batch/lot columns.
+4. Downloadable Excel template now has:
+   - Measurement Import sheet (blank template for actual measurements)
+   - Company Process Setup sheet (transcription of the handwritten Outer Cover notes)
+   - Read Me sheet with cautions and import instructions.
+5. Import validation still skips invalid rows and offers an error download.
+6. Flask startup uses use_reloader=False to avoid the signal/reloader error in some execution environments.
+
+Important:
+- Company sheet transcription is provisional; unclear handwritten values are marked for confirmation.
+- The supplied sheet is a process/setup note, not an actual measurement dataset.
+- Do not invent LSL/USL. Use official drawing/control-plan tolerances before SPC capability analysis.
+- Create the actual company machine/product entries in the web app before importing company measurements.
+- Import only real inspection readings; do not use sample/setup dimensions as production readings.
